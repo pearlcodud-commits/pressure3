@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기체 탐험대: 12가지 기체 도감 & 퀴즈</title>
+<meta name="claude:search" content="초등 4학년 과학 기체 단원용 조사 게임 사이트. 질소, 산소, 이산화 탄소 등 12가지 기체의 성질과 이용 사례를 출처와 함께 카드 도감으로 모으고, 베끼기 노트와 6단계 퀴즈로 복습한다. 어두운 실험실 느낌에 XP, 배지, 보스전이 있는 게임형 학습 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+:root{--bg:#0b1020;--panel:#141b33;--panel2:#1c2547;--ink:#eef2ff;--mute:#9aa6d1;--gold:#ffd54f;--ok:#4ade80;--bad:#f87171;--accent:#7c9cff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",sans-serif;font-size:17px}
+body{background:radial-gradient(1200px 600px at 10% -10%,#26306a55,transparent),radial-gradient(900px 500px at 110% 10%,#5b1f6a44,transparent),var(--bg);min-height:100vh}
+.disp{font-family:"Black Han Sans",Pretendard,sans-serif;letter-spacing:.5px;font-weight:400}
+button{font-family:inherit;cursor:pointer}
+a{color:#9cc3ff}
+header{position:sticky;top:0;z-index:20;background:#0b1020e6;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+.hwrap{max-width:1180px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:26px;display:flex;align-items:center;gap:8px}
+.logo span{background:linear-gradient(90deg,#4fc3f7,#ff6b6b,#ffd54f);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:var(--panel);color:var(--ink);border:1px solid #ffffff1a;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700}
+nav button.on{background:var(--accent);color:#0b1020;border-color:transparent}
+.xpbox{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:260px}
+.lvl{font-weight:800;color:var(--gold);white-space:nowrap}
+.bar{flex:1;height:12px;background:#ffffff14;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd54f,#ff8a65);width:0;transition:width .5s}
+.mute{background:none;border:0;font-size:22px;color:var(--ink)}
+main{max-width:1180px;margin:auto;padding:22px 16px 80px}
+.screen{display:none}.screen.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2{margin:.2em 0}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:stretch}
+.card{background:var(--panel);border:1px solid #ffffff12;border-radius:20px;padding:22px}
+.hero h1{font-size:44px;line-height:1.15}
+.hero p{color:var(--mute);font-size:18px;line-height:1.6}
+.big{font-size:19px;padding:14px 22px;border-radius:14px;border:0;font-weight:800}
+.btn1{background:linear-gradient(135deg,#ffd54f,#ff8a65);color:#2b1300}
+.btn2{background:var(--panel2);color:var(--ink);border:1px solid #ffffff22}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.mission li{margin:6px 0;line-height:1.5}
+.slot{text-align:center}
+.slotwin{height:150px;border-radius:16px;background:#0b1020;border:2px dashed #ffffff30;display:flex;align-items:center;justify-content:center;font-size:76px;margin:12px 0;overflow:hidden}
+.slotres{min-height:120px;text-align:left;line-height:1.55}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{padding:6px 12px;border-radius:999px;background:#ffffff10;color:var(--mute);font-size:14px;font-weight:700}
+.badge.got{background:#ffd54f22;color:var(--gold);border:1px solid #ffd54f66}
+/* dex */
+.dexhead{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.filters button{background:var(--panel);border:1px solid #ffffff1a;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
+.filters button.on{background:#fff;color:#0b1020}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.gas{position:relative;border-radius:20px;padding:18px;min-height:190px;background:var(--panel);border:2px solid #ffffff12;cursor:pointer;transition:transform .15s, box-shadow .15s;overflow:hidden}
+.gas:hover{transform:translateY(-4px) rotate(-.5deg)}
+.gas .em{font-size:52px}
+.gas .nm{font-size:26px;margin-top:6px}
+.gas .sy{position:absolute;right:14px;top:12px;font-weight:900;font-size:22px;opacity:.75}
+.gas .tg{color:var(--mute);font-size:14px;margin-top:4px}
+.gas .core{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;background:#ffd54f;color:#2b1300;border-radius:6px;padding:2px 6px}
+.gas.opened::after{content:"✔ 도감 등록";position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:800;color:#0b1020;background:var(--ok);padding:3px 8px;border-radius:99px}
+.gas .glow{position:absolute;inset:auto -40px -60px auto;width:160px;height:160px;border-radius:50%;filter:blur(30px);opacity:.35}
+/* modal */
+.modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+.modal.on{display:flex}
+.mbox{background:var(--panel);border-radius:24px;max-width:960px;width:100%;border:2px solid #ffffff22;overflow:hidden;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.mtop{padding:22px 24px;display:flex;align-items:center;gap:16px}
+.mtop .em{font-size:64px}
+.mtop h2{font-size:40px}
+.close{margin-left:auto;background:#ffffff18;border:0;color:#fff;font-size:22px;border-radius:12px;width:44px;height:44px}
+.mbody{padding:0 24px 24px}
+.sec{margin-top:18px}
+.sec h3{margin:0 0 10px;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#ffffff10;border-radius:12px;padding:8px 12px;font-weight:600;line-height:1.4}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.case{background:var(--panel2);border-radius:16px;padding:14px;border:2px solid transparent;position:relative}
+.case.read{border-color:var(--ok)}
+.case .ct{font-weight:800;font-size:18px;margin:4px 0 6px}
+.case p{margin:0 0 8px;line-height:1.55;color:#dbe2ff}
+.case .src{font-size:13px;color:var(--mute);line-height:1.4}
+.case .rd{margin-top:8px;background:#ffffff14;border:0;color:#fff;border-radius:10px;padding:6px 10px;font-weight:700}
+.case.read .rd{background:var(--ok);color:#0b1020}
+.warn{background:#f8717122;border:1px solid #f8717166;border-radius:14px;padding:12px 14px;font-weight:600}
+.copybox{background:#fffbe6;color:#2b2200;border-radius:16px;padding:16px;border:3px dashed #e0b400}
+.copybox table{width:100%;border-collapse:collapse;font-size:17px}
+.copybox td{border:1px solid #d9c27a;padding:8px 10px;vertical-align:top;line-height:1.5}
+.copybox td:first-child{width:90px;font-weight:800;background:#fff3c4;text-align:center}
+/* note */
+.note table{width:100%;border-collapse:collapse;background:#fffef7;color:#222;border-radius:12px;overflow:hidden;font-size:16px}
+.note th{background:#2a3570;color:#fff;padding:10px;font-size:17px}
+.note td{border:1px solid #ddd5b8;padding:10px;vertical-align:top;line-height:1.55}
+.note td.g{font-weight:900;font-size:19px;text-align:center;white-space:nowrap}
+.note .srcs{font-size:13px;color:#555}
+.note h2{margin-top:26px}
+.tip{background:#7c9cff22;border:1px solid #7c9cff66;border-radius:14px;padding:12px 16px;line-height:1.6}
+/* quiz */
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.stage{background:var(--panel);border-radius:20px;padding:18px;border:2px solid #ffffff14;position:relative}
+.stage .ic{font-size:44px}
+.stage h3{font-size:22px;margin:8px 0 4px}
+.stage p{color:var(--mute);margin:0 0 12px;min-height:44px}
+.stage.lock{opacity:.45;filter:grayscale(1)}
+.stage .stars{position:absolute;right:14px;top:14px;font-size:20px;letter-spacing:2px}
+.stage .cnt{font-size:13px;color:var(--mute)}
+.qarea{max-width:860px;margin:auto}
+.qtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:800}
+.timer{height:14px;background:#ffffff14;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#facc15,#f87171);width:100%}
+.qcard{background:var(--panel);border-radius:24px;padding:26px;border:2px solid #ffffff18;position:relative;overflow:hidden}
+.qcard.fever{border-color:#ff8a65;box-shadow:0 0 0 4px #ff8a6544,0 0 60px #ff6b6b66 inset}
+.qtext{font-size:28px;font-weight:800;line-height:1.4;margin:6px 0 20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--panel2);border:2px solid #ffffff22;color:var(--ink);border-radius:16px;padding:18px;font-size:20px;font-weight:700;text-align:left;transition:transform .1s}
+.opt:hover{transform:scale(1.02)}
+.opt.ok{background:#16a34a;border-color:#4ade80}
+.opt.no{background:#b91c1c;border-color:#f87171;animation:shake .4s}
+.ox{display:flex;gap:16px}
+.ox .opt{flex:1;text-align:center;font-size:72px;padding:20px}
+.hints{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.hint{background:#ffd54f1a;border:1px solid #ffd54f55;border-radius:12px;padding:10px 14px;font-size:20px;font-weight:700}
+.hint.hide{background:#ffffff08;border-style:dashed;color:var(--mute)}
+.exp{margin-top:16px;padding:14px;border-radius:14px;font-size:18px;line-height:1.5;display:none}
+.exp.on{display:block}
+.exp.g{background:#16a34a33}.exp.b{background:#b91c1c33}
+.combo{position:absolute;right:20px;top:14px;font-size:22px;font-weight:900;color:#ff8a65}
+.float{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:64px;font-weight:900;pointer-events:none;z-index:70;animation:flt 1s forwards;text-shadow:0 4px 20px #000}
+@keyframes flt{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mi{background:var(--panel2);border:2px solid #ffffff22;border-radius:14px;padding:16px;font-size:20px;font-weight:800;color:var(--ink);text-align:center}
+.mi.sel{border-color:var(--gold);background:#ffd54f22}
+.mi.done{background:#16a34a;border-color:#4ade80;opacity:.75}
+.mi.wrong{animation:shake .4s;border-color:var(--bad)}
+.boss{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.bossface{font-size:80px;transition:transform .2s}
+.bossface.hit{animation:shake .4s;filter:brightness(2)}
+.hp{flex:1}
+.hp .bar{height:20px}
+.hp .bar i{background:linear-gradient(90deg,#f43f5e,#a855f7)}
+.hearts{font-size:28px}
+.result{text-align:center}
+.result .st{font-size:70px;letter-spacing:6px}
+.result .sc{font-size:56px;color:var(--gold)}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+.small{font-size:13px;color:var(--mute)}
+footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:34px}.opts{grid-template-columns:1fr}.qtext{font-size:22px}.xpbox{min-width:100%}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div class="logo disp">🧪 <span>기체 탐험대</span></div>
+ <nav>
+  <button data-go="home" class="on">🏠 본부</button>
+  <button data-go="dex">📖 기체 도감</button>
+  <button data-go="note">📝 베끼기 노트</button>
+  <button data-go="quiz">🎮 퀴즈 대모험</button>
+ </nav>
+ <div class="xpbox"><span class="lvl" id="lvl">Lv.1 기체 견습생</span><div class="bar"><i id="xpbar"></i></div><span id="xp" class="small">0 XP</span><button class="mute" id="mute" title="소리">🔊</button></div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="screen on" id="s-home">
+ <div class="hero">
+  <div class="card">
+   <div class="small">4-2 3단원 · 5. 일상생활에서 이용되는 기체를 알아볼까요?</div>
+   <h1 class="disp">공기 속 숨은 기체<br>12종을 모두 잡아라!</h1>
+   <p>질소, 산소, 이산화 탄소부터 헬륨, 네온, 아르곤, 수소, 크립톤, 제논, 오존, 도시가스, LPG까지! 사례를 읽을 때마다 XP가 쌓이고, 도감을 다 채우면 <b>기체 박사</b>가 돼요.</p>
+   <h3>🗺️ 오늘의 미션</h3>
+   <ol class="mission">
+    <li><b>기체 도감</b>에서 질소·산소·이산화 탄소 카드(⭐ 표시)를 열고 사례를 읽어요.</li>
+    <li>사례 카드마다 <b>“읽었어요”</b>를 눌러 XP를 모아요.</li>
+    <li><b>베끼기 노트</b>를 보고 실험관찰 48쪽 표를 채워요. 출처도 꼭!</li>
+    <li>또 다른 기체 하나를 골라 49쪽 2번을 채워요.</li>
+    <li><b>퀴즈 대모험</b> 6스테이지를 깨고 보스를 물리쳐요!</li>
+   </ol>
+   <div class="row"><button class="big btn1" data-go="dex">📖 도감 열기</button><button class="big btn2" data-go="quiz">🎮 퀴즈 하러 가기</button></div>
+  </div>
+  <div class="card slot">
+   <h2 class="disp">🎰 기체 사례 뽑기</h2>
+   <div class="small">버튼을 눌러 랜덤 사례를 뽑아 보세요 (+3 XP)</div>
+   <div class="slotwin" id="slotwin">❓</div>
+   <button class="big btn1" id="spin" style="width:100%">돌려라!</button>
+   <div class="slotres" id="slotres"></div>
+   <h3 style="text-align:left;margin-top:14px">🏅 내 배지</h3>
+   <div class="badges" id="badges"></div>
+  </div>
+ </div>
+</section>
+
+<!-- DEX -->
+<section class="screen" id="s-dex">
+ <div class="dexhead">
+  <div><h1 class="disp">📖 기체 도감</h1><div class="small" id="dexcount"></div></div>
+  <div class="filters row"><button class="on" data-f="all">전체</button><button data-f="core">⭐ 꼭 조사할 3종</button><button data-f="more">➕ 또 다른 기체</button></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<!-- NOTE -->
+<section class="screen" id="s-note">
+ <h1 class="disp">📝 베끼기 노트</h1>
+ <div class="tip">✏️ <b>실험관찰 48~49쪽</b>과 같은 칸(기체의 종류 / 성질 / 이용 사례 / 출처)으로 정리했어요. 그대로 옮겨 써도 되고, 도감에서 더 재미있는 사례를 골라 바꿔 써도 좋아요. <b>출처 칸을 비우지 마세요!</b></div>
+ <div class="note" id="note"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz">
+ <div id="qmenu">
+  <h1 class="disp">🎮 퀴즈 대모험</h1>
+  <div class="small">6개 스테이지, 문제 86개! 앞 스테이지를 깨면 다음이 열려요. 5콤보부터 🔥피버 타임(점수 2배)!</div>
+  <div class="stages" id="stages"></div>
+  <p class="small" style="margin-top:18px">총점: <b id="totalscore">0</b>점 · <a href="#" id="unlockall">선생님용: 모든 스테이지 열기</a> · <a href="#" id="resetall">기록 초기화</a></p>
+ </div>
+ <div id="qplay" style="display:none"></div>
+</section>
+</main>
+<footer>자료 출처는 각 사례 카드와 베끼기 노트에 모두 적혀 있어요. 영어로 된 출처는 선생님과 함께 확인해요.</footer>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<canvas id="conf"></canvas>
+
+<script>// ====== 기체 도감 데이터 (출처 포함) ======
+const SRC = {
+  seoul2013:{n:"서울신문 「까면 깔수록 신통방통한 식품포장의 과학」(2013)",u:"https://m.seoul.co.kr/news/2013/06/01/20130601015002"},
+  khan2014:{n:"경향신문 「질소 가득 봉지과자로 한강 건너」(2014)",u:"https://www.khan.co.kr/article/201409291505431/amp"},
+  atlas:{n:"아틀라스콥코 「타이어 충진」 자료(PDF)",u:"https://www.atlascopco.com/content/dam/atlas-copco/local-countries/south-korea/documents/AppSheet_Tire-Inflation.pdf"},
+  conti:{n:"콘티넨탈 타이어 「질소 주입 타이어」",u:"https://www.continental-tires.com/kr/ko/tire-knowledge/nitrogen-in-tires/"},
+  iifiir:{n:"국제냉동연구소(IIR) 「식품 산업의 액체 질소」(영어)",u:"https://iifiir.org/en/encyclopedia-of-refrigeration/cryogenic-nitrogen-in-the-food-and-beverage-industry"},
+  ln2wiki:{n:"위키백과 「Liquid nitrogen」(영어)",u:"https://en.wikipedia.org/wiki/Liquid_nitrogen"},
+  bulb:{n:"월간 전기제품안전 「백열전구 이야기」(한국과학기술정보연구원)",u:"https://koreascience.kr/article/JAKO200665771955465.pdf"},
+  krict24:{n:"한국화학연구원 『진짜 궁금했던 생활화학 질문 30』 질소 편(PDF)",u:"https://chemielove.krict.re.kr/resources/images/book/book_lifechemie_q24.pdf"},
+  msd:{n:"MSD 매뉴얼 「산소 요법」",u:"https://www.msdmanuals.com/ko/home/폐-및-기도-장애/폐와-기도-장애를-위한-재활/산소-요법"},
+  o2tank:{n:"위키백과 「Oxygen tank」(영어)",u:"https://en.wikipedia.org/wiki/Oxygen_tank"},
+  foodsafe:{n:"식품안전나라 식품첨가물 기준 「산소」(PDF)",u:"https://www.foodsafetykorea.go.kr/upload/residue/2-4-192.pdf"},
+  gas2023:{n:"한국가스학회지 「고압산소 화재 사고 방지 연구」(2023)",u:"https://koreascience.kr/article/JAKO202331043225569.pdf"},
+  kari:{n:"한국항공우주연구원 「액체산소 공급설비 및 엔진 수류시험」(2002)",u:"https://koreascience.or.kr/article/JAKO200274057788229.page"},
+  kipo:{n:"특허청 「우주항공·해양 기술 동향」",u:"https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0201299"},
+  fishcar:{n:"중소조선연구원 「활어차 생명력 유지시스템 개발」(PDF)",u:"https://koreascience.kr/article/CFKO201324542272216.pdf"},
+  fishfarm:{n:"충남대 「액화산소 미세기포가 양식장에 미치는 영향」(PDF)",u:"https://koreascience.kr/article/JAKO202035066034122.pdf"},
+  kosha:{n:"한국산업안전보건공단 「산소 과잉 분위기의 화재 위험성」",u:"https://portal.kosha.or.kr/openapi/v1/file/down/FL00015884137/3"},
+  vedantu:{n:"Vedantu 「Uses of Carbon Dioxide」(영어)",u:"https://vedantu.com/evs/uses-of-carbon-dioxide"},
+  airliquide:{n:"에어리퀴드 「Carbon Dioxide」(영어)",u:"https://mx.airliquide.com/en/carbon-dioxide"},
+  dryice:{n:"위키백과 「Dry ice」(영어)",u:"https://en.wikipedia.org/wiki/Dry_ice"},
+  bread:{n:"유가크루 「빵이 부푸는 이유, 효모와 발효 원리」",u:"https://www.yugacrew.com/crewletter/why-does-bread-rise"},
+  leaven:{n:"심플 위키백과 「Leavening agent」(쉬운 영어)",u:"https://simple.wikipedia.org/wiki/Leavening_agent"},
+  straw1:{n:"부산대 「탄산가스 시용이 딸기 생산성에 미치는 영향」(PDF)",u:"https://koreascience.kr/article/JAKO202208774085900.pdf"},
+  straw2:{n:"국립농업과학원 「드라이아이스를 이용한 딸기 온실」(2020)",u:"https://koreascience.kr/article/JAKO202013261023091.pdf"},
+  cga:{n:"CGA 「Carbon Dioxide: A Necessary and Useful Gas」(영어)",u:"https://www.cganet.com/?p=11578"},
+  jove:{n:"JoVE 「Noble Gases」(영어)",u:"https://www.jove.com/v/18812/noble-gases"},
+  rsna:{n:"북미영상의학회(RSNA) 「MRI 헬륨 부족」(영어)",u:"https://www.rsna.org/news/2023/january/helium-shortage-for-MRI"},
+  nbc:{n:"NBC 뉴스 「헬륨이 부족하면 MRI가 멈춘다」(영어)",u:"https://www.nbcnews.com/health/health-news/helium-shortage-doctors-are-worried-running-element-threaten-mris-rcna52978"},
+  siemens:{n:"지멘스 헬시니어스 보도자료 「헬륨 줄인 MRI」(2025)",u:"https://www.siemens-healthineers.com/kr/press-room/press-releases/magnetom-flow"},
+  voice:{n:"서울신문 「녹음된 내 목소리 왜 이러지?」(2007)",u:"https://m.seoul.co.kr/news/life/2007/03/23/20070323024001"},
+  focus:{n:"BBC 사이언스 포커스 「헬륨을 마시면 목소리가 왜 변할까」(영어)",u:"https://www.sciencefocus.com/science/why-does-inhaling-helium-change-your-voice"},
+  krict21:{n:"한국화학연구원 『진짜 궁금했던 생활화학 질문 30』 네온사인 편(PDF)",u:"https://chemielove.krict.re.kr/resources/images/book/book_lifechemie_q21.pdf"},
+  krictAtom:{n:"한국화학연구원 『진짜 궁금했던 원소 질문 30』 비활성 기체 편(PDF)",u:"https://chemielove.krict.re.kr/resources/images/book/book_atom_q24.pdf"},
+  diy:{n:"DIY.org 「Neon」(어린이용 영어)",u:"https://www.diy.org/article/neon"},
+  coregas:{n:"코어가스 「Glazing insulation」(영어)",u:"https://www.coregas.com.au/specialty-gases/applications/process/glazing-insulation"},
+  window2023:{n:"Buildings 「아르곤 가스 창문 단열 성능 분석」(2023)",u:"https://doaj.org/article/ebcdafdf2ef04798b678a272b4f122c0"},
+  window2013:{n:"한국건축시공학회 「아르곤가스 주입 단열 복층유리」(2013)",u:"https://koreascience.kr/article/CFKO201328167664486.do"},
+  sciNews:{n:"사이언스 뉴스 「Argon keeps chips and lettuce crisp」(영어)",u:"https://www.sciencenews.org/article/argon-keeps-chips-and-lettuce-crisp"},
+  htwo:{n:"현대자동차 HTWO 『처음 만나는 수소』(PDF)",u:"https://www.htwo.hyundai.com/download/hello_hydrogen_your_first_steps_kor.pdf"},
+  krictFut:{n:"한국화학연구원 『미래 화학 질문』 수소차 편(PDF)",u:"https://chemielove.krict.re.kr/resources/images/book/book_future_q24.pdf"},
+  mtn:{n:"MTN 뉴스 「쉽게 보는 수소이야기」(2019)",u:"https://news.mtn.co.kr/news-detail/2019012914245727995"},
+  ieee:{n:"IEEE 「Hydrogen」(영어)",u:"https://technav.ieee.org/topic/hydrogen/"},
+  modernize:{n:"Modernize 「Argon, Krypton, Xenon 창문」(영어)",u:"https://modernize.com/homeowner-resources/argon-krypton-xenon-best-gas-insulated-window"},
+  sciam53:{n:"사이언티픽 아메리칸 「희귀 기체가 만드는 아름다운 빛」(영어)",u:"https://www.scientificamerican.com/article/how-rare-gases-give-beauty-to-light/"},
+  sciamIon:{n:"사이언티픽 아메리칸 「우주 탐사용 전기 로켓」(영어)",u:"https://www.scientificamerican.com/article/electric-rockets-for-deep-space/"},
+  incheon:{n:"인천광역시 「오존은 무엇인가?」",u:"https://www.incheon.go.kr/env/ENV020401"},
+  paju:{n:"파주시 「오존이란」",u:"https://www.paju.go.kr/www/www_02/environment/environment_03/environment_03_01/environment_03_01_02.jsp"},
+  seoulO3:{n:"서울시 「여름철 오존 유의하세요」",u:"https://news.seoul.go.kr/env/?p=519490"},
+  gunsan:{n:"축산기술연구소 「오존처리에 의한 음용수 수질개선」",u:"https://www.gunsan.go.kr/_cms/board/eFileDownload/455/966600/85f1b4f7085b027a9d8c2a61d792fea4"},
+  gassafe:{n:"THE SAFETY TECHNOLOGY 「가스 안전사고 방지 요령」(PDF)",u:"https://koreascience.kr/article/JAKO200644272607207.pdf"},
+  gasintro:{n:"「가스 개론」 가스 사고 예방(PDF)",u:"https://koreascience.kr/article/JAKO200344272267562.pdf"},
+  lpgwiki:{n:"위키백과 「Liquefied petroleum gas」(영어)",u:"https://en.wikipedia.org/wiki/Liquefied_petroleum_gas"},
+  elgas:{n:"ELGAS 「Why Gas Stinks」(영어)",u:"https://elgas.com.au/?p=11918"},
+  brunch:{n:"브런치 「프로판 가스가 화가 나는 이유」",u:"https://brunch.co.kr/@hoonius/1333"},
+  textbook:{n:"비상교육 초등 과학 4-2 78~79쪽",u:""},
+};
+
+const GASES = [
+ {id:"n2",name:"질소",sym:"N₂",emoji:"🍟",color:"#4fc3f7",tag:"과자 봉지의 수호자",core:true,
+  props:["공기 중에 가장 많아요 (약 78%)","색·냄새·맛이 없어요","다른 물질과 잘 반응하지 않아요","불에 타지 않고, 불이 타는 것을 돕지도 않아요","-196℃까지 차갑게 하면 액체 질소가 돼요"],
+  cases:[
+   {e:"🍟",t:"과자 봉지 속 빵빵한 기체",d:"과자 봉지 안을 질소로 채우면 과자 맛이 쉽게 변하지 않아요. 과자 회사는 질소를 넣었을 때 맛이 가장 오래 유지된다고 밝혔어요. ‘질소 과자’는 양을 부풀리려는 것만은 아니래요!",s:"seoul2013"},
+   {e:"🚣",t:"과자 봉지로 한강을 건넜다고?!",d:"2014년 대학생들이 질소가 든 과자 봉지 160개를 테이프로 엮어 배를 만들고, 한강 약 900m를 30분 만에 건넜어요. 과자는 나중에 보육원에 기부했대요.",s:"khan2014"},
+   {e:"✈️",t:"비행기 타이어",d:"비행기 타이어는 질소로 채워요. 질소는 공기보다 훨씬 천천히 빠져나가서 타이어 압력을 안정적으로 지켜 줘요.",s:"atlas"},
+   {e:"🚗",t:"자동차 질소 타이어",d:"요즘은 자동차 정비소에서도 질소 타이어 충전을 해 줘요. 순수한 질소는 잘 반응하지 않고 불에 타지 않는 기체예요.",s:"conti"},
+   {e:"🧊",t:"액체 질소로 순식간에 꽁꽁",d:"액체 질소는 식품을 아주 빠르게 얼려요. 음식과 닿아도 맛을 바꾸지 않아서 식품 공장에서 많이 써요.",s:"iifiir"},
+   {e:"💡",t:"옛날 전구 속",d:"백열전구 안에는 질소와 아르곤을 섞어 넣었어요. 전구 속 필라멘트가 빨리 닳지 않게 해서 전구 수명이 길어져요.",s:"bulb"},
+   {e:"🧬",t:"우리 몸 속에도 질소!",d:"우리 몸을 만드는 단백질과 유전 정보를 담은 물질에도 질소가 들어 있어요. 그런데 질소 기체만 든 통 속에서는 촛불이 꺼진대요.",s:"krict24"}
+  ],
+  warn:"액체 질소는 -196℃라서 피부나 눈에 닿으면 크게 다쳐요. 절대 맨손으로 만지지 않아요.",
+  copy:{p:"공기 중에 가장 많고, 다른 물질과 잘 반응하지 않는다.",u:"과자 봉지에 넣어 맛이 변하지 않게 한다. 비행기 타이어를 채운다.",s:"서울신문(2013), 아틀라스콥코 타이어 자료"}
+ },
+ {id:"o2",name:"산소",sym:"O₂",emoji:"🫁",color:"#ff6b6b",tag:"숨쉬기 담당 히어로",core:true,
+  props:["공기의 약 21%를 차지해요","색·냄새가 없어요","생물이 숨을 쉴 때 꼭 필요해요","다른 물질이 타는 것을 도와요","-183℃까지 차갑게 하면 액체 산소가 돼요"],
+  cases:[
+   {e:"🏥",t:"병원의 산소 치료",d:"피 속에 산소가 너무 적은 환자에게 산소를 넣어 주는 치료가 있어요. 집이나 밖에서 쓰는 작은 휴대용 산소통도 있어요.",s:"msd"},
+   {e:"🏔️",t:"높은 산·비행기·응급처치",d:"산소통은 병원뿐 아니라 높은 산을 오르는 등산가, 비행기 비상 상황, 응급처치 세트, 잠수에도 쓰여요.",s:"o2tank"},
+   {e:"🔥",t:"꺼진 불씨가 다시 활활!",d:"불꽃을 끈 나무 조각을 산소에 갖다 대면 다시 세찬 불꽃이 일어나요. 산소가 맞는지 확인하는 시험 방법이에요.",s:"foodsafe"},
+   {e:"🛠️",t:"용접과 로켓",d:"쇠를 녹여 붙이는 용접, 로켓 추진제처럼 아주 순수한 산소가 필요한 산업이 있어요.",s:"gas2023"},
+   {e:"🚀",t:"로켓 엔진의 액체 산소",d:"우리나라 로켓 엔진 시험에서도 아주 차가운 액체 산소를 썼어요. 연료가 타려면 산소가 있어야 하거든요!",s:"kari"},
+   {e:"🚛",t:"살아있는 물고기 배달 트럭",d:"활어차 수조에 산소를 계속 넣어 줘야 물고기가 싱싱하게 살아서 도착해요.",s:"fishcar"},
+   {e:"🐟",t:"여름철 양식장 구하기",d:"여름에 바닷물이 뜨거워지면 양식장 물고기가 많이 죽어요. 그래서 그물 아래쪽에 액화 산소를 아주 작은 거품으로 넣어 주는 연구를 했어요.",s:"fishfarm"}
+  ],
+  warn:"산소가 너무 많은 곳에서는 불이 엄청 잘 붙어요. 산소통 근처에서는 불을 쓰면 안 돼요.",
+  copy:{p:"숨을 쉴 때 필요하고, 다른 물질이 타는 것을 돕는다.",u:"병원 산소 치료, 등산·잠수용 산소통, 로켓 엔진",s:"MSD 매뉴얼 「산소 요법」, 한국항공우주연구원 논문"}
+ },
+ {id:"co2",name:"이산화 탄소",sym:"CO₂",emoji:"🥤",color:"#b0bec5",tag:"톡 쏘는 불 끄기 대장",core:true,
+  props:["색·냄새가 없어요","물질이 타는 것을 막아요","물에 녹으면 톡 쏘는 맛이 나요","식물이 광합성을 할 때 써요","-78.5℃에서 고체(드라이아이스)가 되고, 녹지 않고 바로 기체로 변해요"],
+  cases:[
+   {e:"🥤",t:"탄산음료의 톡 쏘는 맛",d:"사이다·콜라의 기포가 바로 이산화 탄소예요. 물에 녹아서 톡 쏘는 느낌을 내요.",s:"vedantu"},
+   {e:"🧯",t:"소화기",d:"이산화 탄소는 불에 타지 않고 물질이 타는 것을 막아서 소화기 재료로 써요.",s:"airliquide"},
+   {e:"🍦",t:"드라이아이스",d:"아이스크림 배달할 때 넣는 드라이아이스는 고체 이산화 탄소예요. 녹아도 물이 남지 않고, 공연 무대의 연기 효과에도 써요.",s:"dryice"},
+   {e:"🍞",t:"빵이 빵빵해지는 비밀",d:"효모가 설탕을 먹고 이산화 탄소를 만들어요. 이 기체가 반죽 속에 갇혀서 빵이 부풀어 올라요.",s:"bread"},
+   {e:"🍓",t:"겨울 딸기 비닐하우스",d:"겨울에 꽉 닫은 비닐하우스에서는 낮 동안 식물이 이산화 탄소를 다 써 버려서 광합성이 느려져요. 그래서 일부러 이산화 탄소를 넣어 주면 수확량이 늘어나요.",s:"straw1"},
+   {e:"🧊",t:"드라이아이스로 딸기 키우기",d:"국립농업과학원은 드라이아이스를 써서 딸기 온실에 이산화 탄소를 공급하는 실험을 했어요.",s:"straw2"},
+   {e:"🦺",t:"구명조끼·구명보트",d:"이산화 탄소로 구명조끼와 구명보트를 순식간에 부풀릴 수 있어요.",s:"vedantu"},
+   {e:"🥩",t:"음식 빨리 얼리기",d:"액체 이산화 탄소나 드라이아이스로 음식을 빨리 얼리면 색과 식감이 잘 지켜져요.",s:"cga"}
+  ],
+  warn:"드라이아이스는 맨손으로 만지면 동상을 입어요. 좁은 곳에 많이 두면 숨쉬기 힘들어져요.",
+  copy:{p:"물질이 타는 것을 막고, 물에 녹아 톡 쏘는 맛을 낸다.",u:"소화기, 탄산음료, 드라이아이스, 비닐하우스 딸기 재배",s:"위키백과 「Dry ice」, 부산대 딸기 연구 논문"}
+ },
+ {id:"he",name:"헬륨",sym:"He",emoji:"🎈",color:"#ffd54f",tag:"둥둥 뜨는 풍선 요정",
+  props:["공기보다 가벼워서 위로 떠요","다른 물질과 거의 반응하지 않아요 (비활성 기체)","불에 타지 않아요","액체 헬륨은 지구에서 가장 차가운 원소예요 (약 -269℃)","헬륨 속에서는 소리가 공기보다 약 3배 빠르게 퍼져요"],
+  cases:[
+   {e:"🎈",t:"풍선·광고 기구",d:"헬륨은 공기보다 가벼워서 풍선이나 광고 기구를 하늘에 띄워요.",s:"jove"},
+   {e:"🩻",t:"병원 MRI 기계",d:"MRI 기계 하나에는 약 2,000L의 액체 헬륨이 들어가요. 자석을 아주 차갑게 식혀야 기계가 작동하거든요.",s:"rsna"},
+   {e:"😱",t:"헬륨이 없으면 MRI가 멈춘다?",d:"헬륨은 지구에 한정된 자원이라 부족해질까 봐 의사들이 걱정한대요. 액체 헬륨이 MRI 자석을 식혀 줘요.",s:"nbc"},
+   {e:"♻️",t:"헬륨을 아끼는 새 MRI",d:"새로 나온 MRI는 액체 헬륨을 1,500L에서 1L도 안 되게 줄이는 기술을 쓴대요.",s:"siemens"},
+   {e:"🦆",t:"도널드 덕 목소리의 비밀",d:"헬륨 속에서는 소리가 더 빨리 퍼져서 목소리가 이상하게 들려요. ⚠️ 헬륨을 직접 마시면 숨이 막혀 위험하니 절대 따라 하지 마세요!",s:"voice"},
+   {e:"🔴",t:"헬륨 사인",d:"‘네온사인’이라고 부르는 간판 중에는 헬륨을 넣어 진한 붉은빛을 내는 것도 있어요.",s:"krict21"}
+  ],
+  warn:"헬륨 풍선 기체를 마시면 몸에 산소가 부족해져서 쓰러질 수 있어요. 절대 마시지 않아요.",
+  copy:{p:"공기보다 가벼워 위로 뜨고, 불에 타지 않는다.",u:"풍선과 광고 기구, 병원 MRI 기계 냉각",s:"JoVE, 북미영상의학회(RSNA)"}
+ },
+ {id:"ne",name:"네온",sym:"Ne",emoji:"🌃",color:"#ff7043",tag:"밤거리 반짝 간판왕",
+  props:["색·냄새·맛이 없어요","공기 중에 아주 조금 있어요 (약 0.0018%)","전기를 흘리면 붉은 주황빛을 내요","다른 물질과 거의 반응하지 않아요"],
+  cases:[
+   {e:"🌃",t:"네온사인",d:"유리관에 네온을 넣고 전기를 흘리면 주황빛이 나요. 도시 밤거리를 밝히는 간판이에요.",s:"krict21"},
+   {e:"🎰",t:"라스베이거스의 화려한 간판",d:"네온은 전기가 통하면 빨간 주황빛으로 빛나서 가게와 식당 간판에 많이 쓰여요.",s:"diy"},
+   {e:"🔴",t:"빨간 레이저",d:"헬륨과 네온을 섞은 ‘헬륨-네온 레이저’는 붉은빛을 내요.",s:"krictAtom"},
+   {e:"🧪",t:"공기에서 네온 뽑아내기",d:"네온은 공기를 아주 차갑게 해서 액체로 만든 다음, 온도를 조절해 따로 뽑아내요.",s:"krict21"},
+   {e:"💡",t:"조명 기구와 광고판",d:"네온은 특유의 빛을 내어 조명 기구와 광고판에 이용돼요.",s:"textbook"}
+  ],
+  warn:"네온사인에는 아주 높은 전기가 흘러요. 깨진 네온관은 만지지 않아요.",
+  copy:{p:"전기를 흘리면 붉은 주황빛을 낸다.",u:"네온사인 간판, 조명 기구, 헬륨-네온 레이저",s:"한국화학연구원 『생활화학 질문 30』"}
+ },
+ {id:"ar",name:"아르곤",sym:"Ar",emoji:"🪟",color:"#ba68c8",tag:"따뜻한 창문 지킴이",
+  props:["다른 물질과 거의 반응하지 않아요","색·냄새가 없어요","열을 잘 전달하지 않아요 (공기의 약 3분의 2)","전기를 흘리면 분홍빛을 내요"],
+  cases:[
+   {e:"🪟",t:"이중창 속 기체",d:"유리 두 장 사이에 공기 대신 아르곤을 넣으면 열이 잘 빠져나가지 않아요. 집과 건물의 에너지를 10~20% 아낄 수 있대요.",s:"coregas"},
+   {e:"🏢",t:"우리나라 새 아파트 창문",d:"우리나라 새 건물 창문은 이중·삼중 유리 사이에 가스를 넣어요. 연구팀이 아르곤 창문의 단열 성능을 직접 실험했어요.",s:"window2023"},
+   {e:"💡",t:"전구 필라멘트 보호",d:"아르곤은 전구 속 필라멘트가 타서 끊어지지 않게 지켜 줘요.",s:"jove"},
+   {e:"🩷",t:"분홍빛 간판",d:"‘네온사인’ 중에는 아르곤을 넣어 분홍빛을 내는 것도 있어요.",s:"krict21"},
+   {e:"🥬",t:"과자와 상추 포장",d:"아르곤으로 포장 속 공기를 밀어내면 과자와 상추가 더 바삭하고 싱싱하게 유지돼요.",s:"sciNews"},
+   {e:"💚",t:"청록색 레이저",d:"아르곤 레이저는 청록색 빛을 내요.",s:"krictAtom"}
+  ],
+  warn:"아르곤만 가득한 좁은 곳에서는 산소가 부족해서 위험해요.",
+  copy:{p:"다른 물질과 잘 반응하지 않고, 열을 잘 전달하지 않는다.",u:"이중창 유리 사이 단열, 전구 필라멘트 보호",s:"코어가스 「Glazing insulation」, JoVE"}
+ },
+ {id:"h2",name:"수소",sym:"H₂",emoji:"🚗",color:"#64ffda",tag:"물만 남기는 미래 연료",
+  props:["세상에서 가장 가벼운 원소예요","우주에서 가장 많은 원소예요 (우주 질량의 약 75%)","색·냄새가 없어요","불에 아주 잘 타요","산소와 만나 전기를 만들면 물만 남아요"],
+  cases:[
+   {e:"🚗",t:"수소 전기차",d:"수소로 전기를 만들어 달리는 자동차예요. 전기를 만들고 나면 깨끗한 물만 남아요.",s:"htwo"},
+   {e:"🔋",t:"수소차 속 연료전지",d:"수소차 안에서 수소와 산소가 만나 전기를 만들고, 물이 생겨요. 우리나라 기업도 수소차를 만들어요.",s:"krictFut"},
+   {e:"🎈",t:"옛날 수소 비행선",d:"수소가 아주 가볍다는 성질을 이용해 옛날에는 하늘을 나는 수소 비행선을 만들었어요.",s:"mtn"},
+   {e:"☀️",t:"태양은 수소 덩어리",d:"태양 같은 별들은 대부분 수소와 헬륨으로 이루어져 있어요.",s:"krict21"},
+   {e:"⚡",t:"휘발유보다 센 에너지",d:"수소는 같은 무게일 때 휘발유보다 에너지가 약 3배 많아요. 대신 불에 매우 잘 타요.",s:"ieee"}
+  ],
+  warn:"수소는 불에 아주 잘 타서 다룰 때 무척 조심해야 해요.",
+  copy:{p:"가장 가벼운 기체이고, 불에 잘 탄다.",u:"수소 전기차 연료 (전기를 만들고 물만 남김)",s:"현대자동차 『처음 만나는 수소』"}
+ },
+ {id:"kr",name:"크립톤",sym:"Kr",emoji:"🦸",color:"#90caf9",tag:"슈퍼맨 고향과 같은 이름",
+  props:["다른 물질과 거의 반응하지 않아요 (비활성 기체)","열을 아주 잘 막아요 (공기의 약 3분의 1)","공기 중에 아주 조금 있어요"],
+  cases:[
+   {e:"🪟",t:"삼중창 단열",d:"크립톤은 아르곤보다도 열을 더 잘 막아서, 유리 세 장짜리 창문에 넣으면 가장 좋대요.",s:"coregas"},
+   {e:"🦸",t:"슈퍼맨 고향 이름이 기체?!",d:"‘크립톤’은 슈퍼맨 고향 행성 이름으로 유명하지만, 실제로는 창문 단열에 쓰는 기체예요.",s:"modernize"},
+   {e:"🏠",t:"단열 복층유리",d:"건물에 쓰는 단열 복층유리에는 아르곤이나 크립톤을 넣어요.",s:"window2013"},
+   {e:"✨",t:"빛나는 유리관",d:"‘네온관’이라고 해도 그 안에 크립톤, 제논, 아르곤 같은 기체가 들어가기도 해요.",s:"sciam53"}
+  ],
+  warn:"",
+  copy:{p:"다른 물질과 잘 반응하지 않고, 열을 아주 잘 막는다.",u:"삼중창 유리 사이 단열",s:"코어가스 「Glazing insulation」"}
+ },
+ {id:"xe",name:"제논",sym:"Xe",emoji:"🚀",color:"#7c4dff",tag:"우주선 엔진 연료",
+  props:["다른 물질과 거의 반응하지 않아요 (비활성 기체)","전기로 빛을 내요","무거운 기체예요"],
+  cases:[
+   {e:"🚀",t:"이온 엔진 우주선",d:"우주 탐사선 ‘돈(Dawn)’은 제논 기체를 전기로 쏘아 내는 엔진으로 소행성과 왜행성까지 날아갔어요.",s:"sciamIon"},
+   {e:"🛰️",t:"오래오래 가는 엔진",d:"제논 엔진은 힘은 약하지만 연료를 아주 조금 써서 오래 달릴 수 있어서 먼 우주 탐사에 딱이에요.",s:"sciamIon"},
+   {e:"✨",t:"빛나는 유리관",d:"제논도 유리관에 넣어 빛을 내는 데 쓰여요.",s:"sciam53"},
+   {e:"🪟",t:"창문 단열",d:"창문 회사는 아르곤, 크립톤과 함께 제논도 단열 유리에 써요.",s:"modernize"}
+  ],
+  warn:"",
+  copy:{p:"다른 물질과 잘 반응하지 않고, 전기로 빛을 낸다.",u:"우주선 이온 엔진 연료",s:"사이언티픽 아메리칸 「전기 로켓」"}
+ },
+ {id:"o3",name:"오존",sym:"O₃",emoji:"🛡️",color:"#29b6f6",tag:"하늘의 보이지 않는 방패",
+  props:["산소 원자 3개로 되어 있어요","비린 냄새가 나고 자극적이에요","자외선을 흡수해요","세균을 없애고 냄새를 없애요"],
+  cases:[
+   {e:"🛡️",t:"오존층 = 하늘의 방패",d:"지구 오존의 90%는 하늘 높이(약 10~50km) 오존층에 모여 있어요. 해로운 자외선을 막아 줘요.",s:"incheon"},
+   {e:"🚰",t:"마시는 물 소독",d:"오존은 마시는 물이나 하수의 세균을 없애고 냄새를 없애는 데 쓰여요.",s:"paju"},
+   {e:"🐄",t:"농장 물 깨끗하게",d:"축산 농가에서는 오존 발생기로 가축이 마실 물을 깨끗하게 만들어요.",s:"gunsan"},
+   {e:"😷",t:"땅 가까이 오존은 나빠요",d:"땅 가까이 생긴 오존은 눈과 목을 따갑게 해요. 마스크로도 막을 수 없어서 오존주의보 때는 밖에 나가지 않는 게 좋아요.",s:"seoulO3"}
+  ],
+  warn:"오존주의보가 내리면 밖에서 뛰어노는 것을 줄여요.",
+  copy:{p:"자외선을 흡수하고, 세균을 없앤다.",u:"하늘의 오존층이 자외선 차단, 마시는 물 소독",s:"인천광역시 「오존은 무엇인가?」, 파주시"}
+ },
+ {id:"ch4",name:"메테인(도시가스)",sym:"CH₄",emoji:"🔥",color:"#42a5f5",tag:"가스레인지의 파란 불꽃",
+  props:["불에 잘 타요","원래 색도 냄새도 없어요","도시가스(천연가스)의 주성분이에요"],
+  cases:[
+   {e:"👃",t:"가스 냄새는 일부러 넣은 것!",d:"천연가스는 원래 냄새가 없어요. 새면 바로 알 수 있게 마늘 썩는 듯한 냄새를 일부러 넣어요.",s:"gassafe"},
+   {e:"🔵",t:"파란 불꽃 vs 빨간 불꽃",d:"가스레인지 불꽃이 파랗다면 산소가 충분해서 잘 타고 있는 거예요. 빨간 불꽃은 덜 탄 상태라 해로운 기체가 생겨요.",s:"gassafe"},
+   {e:"🚀",t:"메탄 로켓 엔진",d:"우리나라 회사가 액체 메탄과 액체 산소를 쓰는 로켓 엔진을 420초 동안 시험하는 데 성공했어요.",s:"kipo"}
+  ],
+  warn:"가스 냄새가 나면 불을 켜지 말고 창문을 열고 어른께 바로 알려요.",
+  copy:{p:"불에 잘 타고, 원래 냄새가 없다.",u:"가정용 도시가스 (요리, 난방)",s:"THE SAFETY TECHNOLOGY 「가스 안전사고 방지 요령」"}
+ },
+ {id:"c3h8",name:"프로페인(LPG)",sym:"C₃H₈",emoji:"🏕️",color:"#ffa726",tag:"캠핑 가스통의 주인공",
+  props:["불에 잘 타요","압력을 가하면 쉽게 액체가 돼요","-42℃ 정도에서 끓어 기체가 돼요"],
+  cases:[
+   {e:"🏕️",t:"가스통 속 액체 가스",d:"프로페인은 압력을 가해 액체로 만들어 튼튼한 쇠통에 담아요. 이게 LPG(액화석유가스)예요.",s:"brunch"},
+   {e:"🍳",t:"난방·요리·자동차",d:"LPG는 난방 기구, 요리 기구, 자동차 연료로 쓰이고, 스프레이를 뿜어내는 데도 써요.",s:"lpgwiki"},
+   {e:"👃",t:"LPG에도 냄새를 넣어요",d:"LPG도 원래는 냄새가 없어서, 새는 걸 알아챌 수 있게 냄새 나는 물질을 넣어요.",s:"elgas"},
+   {e:"🧪",t:"액화 가스 친구들",d:"프로판, 암모니아, 탄산가스(이산화 탄소)는 압력을 가하면 비교적 쉽게 액체가 돼요.",s:"gasintro"}
+  ],
+  warn:"가스통 근처에서 불장난은 절대 안 돼요.",
+  copy:{p:"불에 잘 타고, 압력을 가하면 쉽게 액체가 된다.",u:"캠핑·가정용 가스통, LPG 자동차 연료",s:"위키백과 「Liquefied petroleum gas」"}
+ }
+];
+</script>
+<script>// ====== 퀴즈 데이터 ======
+const STAGES = [
+ {id:1,name:"OX 스피드 런",icon:"⭕",desc:"10초 안에 O냐 X냐! 콤보를 쌓아라",time:10,type:"ox",
+  qs:[
+   {q:"질소는 공기 중에 가장 많은 기체이다.",a:true,ex:"질소는 공기의 약 78%를 차지해요."},
+   {q:"산소는 불이 꺼지게 해서 소화기에 넣는다.",a:false,ex:"산소는 오히려 타는 것을 도와요. 소화기에는 이산화 탄소를 써요."},
+   {q:"드라이아이스는 이산화 탄소가 고체가 된 것이다.",a:true,ex:"-78.5℃에서 고체가 된 이산화 탄소예요."},
+   {q:"헬륨은 공기보다 무거워서 헬륨 풍선은 바닥으로 가라앉는다.",a:false,ex:"헬륨은 공기보다 가벼워서 풍선이 둥둥 떠요."},
+   {q:"네온은 전기를 흘리면 붉은 주황빛을 낸다.",a:true,ex:"그래서 네온사인 간판에 써요."},
+   {q:"과자 봉지에 산소를 가득 채우면 과자가 더 오래 신선하다.",a:false,ex:"산소가 있으면 과자가 쉽게 변해요. 그래서 질소를 넣어요."},
+   {q:"빵이 부푸는 건 효모가 만든 이산화 탄소 때문이다.",a:true,ex:"효모가 설탕을 먹고 이산화 탄소를 내뿜어요."},
+   {q:"수소 전기차는 전기를 만들고 나서 물만 남긴다.",a:true,ex:"수소와 산소가 만나 전기를 만들고 물이 생겨요."},
+   {q:"도시가스는 원래부터 마늘 썩는 냄새가 난다.",a:false,ex:"원래는 냄새가 없어요. 새는 걸 알아채라고 일부러 냄새를 넣어요."},
+   {q:"하늘 높이 있는 오존층은 해로운 자외선을 막아 준다.",a:true,ex:"오존층은 보이지 않는 방패 역할을 해요."},
+   {q:"병원 MRI 기계는 액체 헬륨으로 자석을 차갑게 식힌다.",a:true,ex:"MRI 한 대에 약 2,000L의 액체 헬륨이 들어가요."},
+   {q:"이중창 유리 사이에 아르곤을 넣으면 열이 더 잘 빠져나간다.",a:false,ex:"아르곤은 열을 잘 전달하지 않아서 집을 따뜻하게 지켜요."},
+   {q:"비행기 타이어는 질소로 채운다.",a:true,ex:"질소는 공기보다 천천히 빠져나가 압력이 안정적이에요."},
+   {q:"헬륨 풍선 속 기체는 재미로 마셔도 안전하다.",a:false,ex:"몸에 산소가 부족해져 위험해요! 절대 마시면 안 돼요."},
+   {q:"이산화 탄소는 물에 녹으면 톡 쏘는 맛을 낸다.",a:true,ex:"그래서 탄산음료에 넣어요."},
+   {q:"액체 질소는 미지근해서 맨손으로 만져도 괜찮다.",a:false,ex:"-196℃라서 맨손으로 만지면 크게 다쳐요."}
+  ]},
+ {id:2,name:"나는 누구일까?",icon:"🕵️",desc:"힌트를 적게 볼수록 점수 UP! 정체를 밝혀라",time:25,type:"who",
+  qs:[
+   {h:["나는 과자 봉지 안에 살아요.","나는 비행기 타이어도 채워요.","나는 공기 중에 제일 많아요."],a:"질소",o:["질소","산소","헬륨","수소"]},
+   {h:["나는 로켓 엔진에 액체로 들어가요.","꺼진 불씨를 나에게 대면 다시 활활!","나는 숨쉴 때 꼭 필요해요."],a:"산소",o:["이산화 탄소","산소","아르곤","네온"]},
+   {h:["겨울 딸기 비닐하우스에서 나를 일부러 넣어 줘요.","나는 빵을 빵빵하게 만들어요.","소화기 속에도 내가 있어요."],a:"이산화 탄소",o:["질소","수소","이산화 탄소","오존"]},
+   {h:["병원 MRI 한 대에 내가 약 2,000L 들어가요.","나를 마시면 목소리가 이상해지지만 위험해요.","나는 풍선을 하늘로 띄워요."],a:"헬륨",o:["헬륨","네온","크립톤","제논"]},
+   {h:["나는 공기 중에 아주 조금(약 0.0018%) 있어요.","헬륨과 섞이면 빨간 레이저가 돼요.","밤거리 간판에서 주황빛으로 빛나요."],a:"네온",o:["아르곤","오존","네온","수소"]},
+   {h:["나를 넣은 간판은 분홍빛이에요.","상추와 과자 포장에도 써요.","이중창 유리 사이에서 집을 따뜻하게 지켜요."],a:"아르곤",o:["아르곤","헬륨","질소","메테인"]},
+   {h:["나는 우주에서 가장 많은 원소예요.","옛날엔 나로 비행선을 띄웠어요.","나로 달리는 자동차는 물만 남겨요."],a:"수소",o:["헬륨","수소","산소","프로페인"]},
+   {h:["내 이름은 슈퍼맨 고향 행성과 같아요.","아르곤보다 열을 더 잘 막아요.","삼중창 유리 사이에 들어가요."],a:"크립톤",o:["제논","네온","크립톤","오존"]},
+   {h:["나는 무거운 비활성 기체예요.","전기로 쏘아 내면 우주선이 앞으로 가요.","탐사선 ‘돈(Dawn)’의 엔진 연료예요."],a:"제논",o:["수소","제논","헬륨","산소"]},
+   {h:["나는 비린 냄새가 나요.","마시는 물의 세균을 없애요.","하늘 높이에서 자외선을 막는 방패예요."],a:"오존",o:["오존","산소","질소","메테인"]},
+   {h:["나는 원래 냄새가 없어요.","나는 파란 불꽃을 내며 타요.","도시가스의 주성분이에요."],a:"메테인",o:["프로페인","수소","메테인","이산화 탄소"]},
+   {h:["압력을 가하면 쉽게 액체가 돼요.","캠핑할 때 쇠통에 담아 가요.","LPG의 주인공이에요."],a:"프로페인",o:["메테인","프로페인","헬륨","질소"]}
+  ]},
+ {id:3,name:"사례 헌터",icon:"🎯",desc:"이 사례에 이용되는 기체는? 4개 중 정답을 사냥하라",time:15,type:"mc",
+  qs:[
+   {q:"콜라·사이다의 톡 쏘는 기포",a:"이산화 탄소",o:["질소","이산화 탄소","산소","헬륨"]},
+   {q:"응급 환자의 호흡을 돕는 장치",a:"산소",o:["산소","네온","아르곤","질소"]},
+   {q:"놀이공원에서 하늘로 둥둥 뜨는 풍선",a:"헬륨",o:["이산화 탄소","산소","헬륨","오존"]},
+   {q:"감자칩 봉지를 빵빵하게 채운 기체",a:"질소",o:["질소","수소","산소","프로페인"]},
+   {q:"아이스크림 배달 상자 속 하얀 연기 나는 얼음",a:"이산화 탄소",o:["질소","이산화 탄소","헬륨","아르곤"]},
+   {q:"밤거리를 주황빛으로 밝히는 간판",a:"네온",o:["네온","오존","수소","산소"]},
+   {q:"새 아파트 이중창 유리 사이",a:"아르곤",o:["산소","아르곤","수소","이산화 탄소"]},
+   {q:"달리면서 물만 남기는 자동차의 연료",a:"수소",o:["헬륨","메테인","수소","질소"]},
+   {q:"살아있는 물고기를 싣고 달리는 활어차 수조",a:"산소",o:["산소","질소","이산화 탄소","아르곤"]},
+   {q:"우주 탐사선 ‘돈(Dawn)’의 이온 엔진",a:"제논",o:["수소","제논","네온","헬륨"]},
+   {q:"마시는 물과 하수의 세균 없애기",a:"오존",o:["오존","헬륨","질소","프로페인"]},
+   {q:"순식간에 부풀어 오르는 구명조끼",a:"이산화 탄소",o:["산소","네온","이산화 탄소","크립톤"]},
+   {q:"식품 공장에서 음식을 -196℃로 순식간에 얼리기",a:"질소",o:["질소","산소","헬륨","오존"]},
+   {q:"집 가스레인지의 파란 불꽃",a:"메테인",o:["메테인","헬륨","아르곤","질소"]}
+  ]},
+ {id:4,name:"성질 탐정",icon:"🔍",desc:"함정 주의! 틀린 설명을 찾아내라",time:18,type:"mc",
+  qs:[
+   {q:"질소에 대한 설명으로 <b>틀린</b> 것은?",a:"다른 물질이 타는 것을 돕는다",o:["공기 중에 가장 많다","다른 물질이 타는 것을 돕는다","색과 냄새가 없다","다른 물질과 잘 반응하지 않는다"]},
+   {q:"산소에 대한 설명으로 <b>틀린</b> 것은?",a:"공기보다 가벼워 위로 뜬다",o:["숨을 쉴 때 필요하다","다른 물질이 타는 것을 돕는다","공기보다 가벼워 위로 뜬다","액체로 만들어 로켓에 쓴다"]},
+   {q:"이산화 탄소에 대한 설명으로 <b>틀린</b> 것은?",a:"불에 아주 잘 탄다",o:["물에 녹아 톡 쏘는 맛을 낸다","불에 아주 잘 탄다","식물이 광합성에 쓴다","고체가 되면 드라이아이스다"]},
+   {q:"헬륨에 대한 설명으로 <b>틀린</b> 것은?",a:"마셔도 몸에 아무 문제가 없다",o:["공기보다 가볍다","불에 타지 않는다","MRI 기계를 차갑게 식힌다","마셔도 몸에 아무 문제가 없다"]},
+   {q:"네온에 대한 설명으로 <b>틀린</b> 것은?",a:"공기 중에 두 번째로 많다",o:["전기를 흘리면 빛을 낸다","공기 중에 두 번째로 많다","간판에 쓰인다","다른 물질과 잘 반응하지 않는다"]},
+   {q:"아르곤에 대한 설명으로 <b>틀린</b> 것은?",a:"열을 아주 잘 전달한다",o:["이중창 유리 사이에 넣는다","전구 필라멘트를 보호한다","열을 아주 잘 전달한다","다른 물질과 잘 반응하지 않는다"]},
+   {q:"수소에 대한 설명으로 <b>틀린</b> 것은?",a:"불에 전혀 타지 않는다",o:["가장 가벼운 원소이다","불에 전혀 타지 않는다","우주에서 가장 많다","수소차의 연료이다"]},
+   {q:"오존에 대한 설명으로 <b>틀린</b> 것은?",a:"땅 가까이 있을수록 몸에 좋다",o:["산소 원자 3개로 되어 있다","자외선을 흡수한다","세균을 없앤다","땅 가까이 있을수록 몸에 좋다"]},
+   {q:"도시가스(메테인)에 대한 설명으로 <b>맞는</b> 것은?",a:"새는 걸 알도록 냄새를 넣는다",o:["원래 고약한 냄새가 난다","불에 타지 않는다","새는 걸 알도록 냄새를 넣는다","풍선을 띄우는 데 쓴다"]},
+   {q:"드라이아이스가 녹아도 물이 남지 않는 까닭은?",a:"고체에서 바로 기체로 변해서",o:["얼음보다 차가워서","고체에서 바로 기체로 변해서","물을 빨아들여서","공기보다 가벼워서"]},
+   {q:"질소와 아르곤의 <b>공통점</b>은?",a:"다른 물질과 잘 반응하지 않는다",o:["불에 잘 탄다","다른 물질과 잘 반응하지 않는다","전기를 흘리면 주황빛을 낸다","공기보다 아주 가볍다"]},
+   {q:"크립톤과 아르곤 중 열을 <b>더 잘 막는</b> 기체는?",a:"크립톤",o:["아르곤","크립톤","둘이 똑같다","둘 다 열을 못 막는다"]}
+  ]},
+ {id:5,name:"짝꿍 매칭",icon:"🔗",desc:"기체와 사례를 짝지어라! 빠를수록 고득점",time:40,type:"match",
+  qs:[
+   {pairs:[["질소","과자 봉지 충전"],["산소","응급 호흡 장치"],["이산화 탄소","소화기"],["헬륨","하늘을 나는 풍선"]]},
+   {pairs:[["네온","주황빛 간판"],["아르곤","이중창 단열"],["수소","물만 남기는 자동차"],["오존","자외선 방패"]]},
+   {pairs:[["제논","우주선 이온 엔진"],["크립톤","삼중창 단열"],["메테인","가스레인지 불꽃"],["프로페인","캠핑 가스통"]]},
+   {pairs:[["이산화 탄소","빵 부풀리기"],["질소","비행기 타이어"],["산소","활어차 수조"],["헬륨","MRI 자석 냉각"]]}
+  ]},
+ {id:6,name:"보스전: 눅눅 대마왕",icon:"👹",desc:"과자를 눅눅하게 만드는 대마왕! 하트 3개로 물리쳐라",time:20,type:"boss",
+  qs:[
+   {q:"대마왕: “과자 봉지에 질소 말고 산소를 넣어 주마!” 그러면 어떻게 될까?",a:"과자가 쉽게 상하고 맛이 변한다",o:["과자가 더 바삭해진다","과자가 쉽게 상하고 맛이 변한다","봉지가 하늘로 날아간다","아무 일도 없다"]},
+   {q:"겨울 비닐하우스에 이산화 탄소를 일부러 넣는 까닭은?",a:"식물의 광합성 재료가 부족해서",o:["벌레를 쫓으려고","하우스를 따뜻하게 하려고","식물의 광합성 재료가 부족해서","딸기를 시원하게 하려고"]},
+   {q:"산소통 근처에서 불을 쓰면 안 되는 까닭은?",a:"산소가 물질이 타는 것을 도와서",o:["산소가 불을 꺼 버려서","산소가 물질이 타는 것을 도와서","산소가 너무 무거워서","산소가 냄새를 내서"]},
+   {q:"가스 회사가 도시가스에 일부러 냄새를 넣는 까닭은?",a:"가스가 새는 것을 알아채게 하려고",o:["요리 맛을 좋게 하려고","가스가 새는 것을 알아채게 하려고","불꽃 색을 바꾸려고","가스를 가볍게 하려고"]},
+   {q:"요즘 풍선을 수소 대신 헬륨으로 채우는 가장 큰 까닭은?",a:"헬륨은 불에 타지 않아서 안전하다",o:["헬륨이 더 무거워서","헬륨은 불에 타지 않아서 안전하다","헬륨은 색깔이 예뻐서","수소는 위로 뜨지 않아서"]},
+   {q:"MRI 기계에서 액체 헬륨이 하는 일은?",a:"자석을 아주 차갑게 식힌다",o:["사진을 컬러로 만든다","자석을 아주 차갑게 식힌다","환자에게 숨을 넣어 준다","기계를 띄운다"]},
+   {q:"과자 봉지 160개로 만든 배가 사람 2명을 태우고 한강에 뜬 까닭은?",a:"봉지마다 기체가 가득 차 있어서",o:["과자가 물보다 무거워서","봉지마다 기체가 가득 차 있어서","봉지가 철로 만들어져서","강물이 얼어 있어서"]},
+   {q:"오존이 ‘좋기도 하고 나쁘기도 한’ 까닭은?",a:"하늘의 오존은 자외선을 막고, 땅 가까이 오존은 눈·목을 자극해서",o:["낮에는 좋고 밤에는 나빠서","하늘의 오존은 자외선을 막고, 땅 가까이 오존은 눈·목을 자극해서","색이 자주 바뀌어서","여름에만 생겨서"]},
+   {q:"헬륨 풍선 기체를 마시면 위험한 까닭은?",a:"몸에 산소가 부족해져서",o:["헬륨이 뜨거워서","몸에 산소가 부족해져서","헬륨이 불에 타서","목소리가 영영 안 돌아와서"]},
+   {q:"가스레인지 불꽃이 파란색이라면?",a:"산소가 충분해서 잘 타고 있다",o:["가스가 새고 있다","산소가 충분해서 잘 타고 있다","불이 곧 꺼진다","해로운 기체가 많이 나온다"]},
+   {q:"빵 반죽 속에 이산화 탄소를 만드는 것은?",a:"효모",o:["소금","효모","물","버터"]},
+   {q:"이중창에 아르곤보다 크립톤을 넣으면?",a:"열을 더 잘 막는다",o:["열을 더 잘 막는다","창문이 더 투명해진다","창문이 빛난다","열이 더 잘 빠져나간다"]},
+   {q:"인터넷에서 기체 정보를 찾을 때 꼭 확인할 것은?",a:"내용과 출처가 정확한지",o:["글자 색깔이 예쁜지","내용과 출처가 정확한지","글이 긴지","그림이 많은지"]},
+   {q:"수소 전기차가 달리고 나서 나오는 것은?",a:"물",o:["매연","물","이산화 탄소","헬륨"]},
+   {q:"질소 기체만 가득한 통 속에 촛불을 넣으면?",a:"촛불이 꺼진다",o:["더 활활 탄다","촛불이 꺼진다","파란 불꽃이 된다","폭발한다"]},
+   {q:"액체 질소와 드라이아이스 중 <b>더 차가운</b> 것은?",a:"액체 질소 (-196℃)",o:["드라이아이스 (-78.5℃)","액체 질소 (-196℃)","둘이 똑같다","둘 다 0℃다"]}
+  ]}
+];
+</script>
+<script>
+// ===== 저장 =====
+const ST_KEY="gas-explorer-v1";
+let S={xp:0,opened:{},read:{},spins:0,stage:{},unlocked:1,best:{}};
+try{const v=JSON.parse(localStorage.getItem(ST_KEY)||"null");if(v)S=Object.assign(S,v)}catch(e){}
+function save(){try{localStorage.setItem(ST_KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const gasById=id=>GASES.find(g=>g.id===id);
+const srcHTML=k=>{const s=SRC[k];if(!s)return"";return s.u?`<a href="${s.u}" target="_blank" rel="noopener">${s.n}</a>`:s.n};
+
+// ===== 소리 =====
+let AC=null,muted=false;
+function tone(f,d=.12,type="sine",v=.15,when=0){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const sfx={ok(){[660,880,1320].forEach((f,i)=>tone(f,.12,"triangle",.15,i*.07))},bad(){tone(180,.3,"sawtooth",.12);tone(140,.3,"sawtooth",.1,.08)},click(){tone(520,.05,"square",.06)},fever(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.1,"square",.08,i*.05))},win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.18,"triangle",.15,i*.12))},spin(){for(let i=0;i<10;i++)tone(300+i*60,.04,"square",.05,i*.06)},hit(){tone(90,.25,"sawtooth",.2);tone(60,.3,"square",.15,.05)}};
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇":"🔊"};
+
+// ===== 색종이 =====
+const cv=$("#conf"),cx=cv.getContext("2d");let parts=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight}resize();addEventListener("resize",resize);
+function confetti(n=140){const cols=["#ffd54f","#ff6b6b","#4fc3f7","#4ade80","#ba68c8","#ff8a65"];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:Math.random()*7+4,c:cols[i%cols.length],a:Math.random()*6,l:120});if(parts.length===n)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.l>0&&p.y<cv.height+40);if(parts.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+function floatText(t,c="#ffd54f"){const d=document.createElement("div");d.className="float disp";d.style.color=c;d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+
+// ===== XP / 레벨 =====
+const LV=[[0,"기체 견습생"],[60,"공기 탐정"],[150,"기체 수집가"],[280,"사례 헌터"],[450,"기체 연구원"],[650,"기체 박사"],[900,"전설의 기체왕"]];
+function addXP(n,show=true){S.xp+=n;save();renderXP();if(show&&n>0)floatText("+"+n+" XP")}
+function renderXP(){let i=0;while(i<LV.length-1&&S.xp>=LV[i+1][0])i++;const cur=LV[i][0],nx=LV[i+1]?LV[i+1][0]:cur+300;$("#lvl").textContent=`Lv.${i+1} ${LV[i][1]}`;$("#xp").textContent=S.xp+" XP";$("#xpbar").style.width=Math.min(100,(S.xp-cur)/(nx-cur)*100)+"%";
+ if(S._lv!==undefined&&i>S._lv){sfx.win();confetti();floatText("레벨 업! "+LV[i][1],"#4ade80")}S._lv=i;renderBadges()}
+function renderBadges(){const totalCases=GASES.reduce((a,g)=>a+g.cases.length,0),readN=Object.keys(S.read).length;const B=[
+ ["🥉 첫 도감 등록",Object.keys(S.opened).length>=1],["⭐ 필수 3종 완료",["n2","o2","co2"].every(i=>S.opened[i])],["📖 도감 12종 완성",GASES.every(g=>S.opened[g.id])],
+ ["📚 사례 20개 읽기",readN>=20],["🧠 사례 전부 읽기("+totalCases+")",readN>=totalCases],["🎰 뽑기 10번",S.spins>=10],["👹 대마왕 격파",!!S.stage[6]]];
+ $("#badges").innerHTML=B.map(b=>`<span class="badge ${b[1]?"got":""}">${b[0]}</span>`).join("")}
+
+// ===== 화면 이동 =====
+function go(id){$$(".screen").forEach(s=>s.classList.remove("on"));$("#s-"+id).classList.add("on");$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));scrollTo(0,0);if(id==="quiz")showMenu();sfx.click()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+
+// ===== 도감 =====
+let filt="all";
+function renderDex(){const list=GASES.filter(g=>filt==="all"||(filt==="core"?g.core:!g.core));
+ $("#grid").innerHTML=list.map(g=>`<div class="gas ${S.opened[g.id]?"opened":""}" data-id="${g.id}" style="border-color:${g.color}55">${g.core?'<span class="core">⭐ 필수</span>':""}<div class="glow" style="background:${g.color}"></div><div class="sy" style="color:${g.color}">${g.sym}</div><div class="em" style="margin-top:${g.core?14:0}px">${g.emoji}</div><div class="nm disp">${g.name}</div><div class="tg">${g.tag}</div><div class="small" style="margin-top:6px">사례 ${g.cases.filter((c,i)=>S.read[g.id+i]).length}/${g.cases.length} 읽음</div></div>`).join("");
+ $("#dexcount").textContent=`도감 등록 ${Object.keys(S.opened).length}/12 · 사례 ${Object.keys(S.read).length}/${GASES.reduce((a,g)=>a+g.cases.length,0)} 읽음`;
+ $$(".gas").forEach(el=>el.onclick=()=>openGas(el.dataset.id))}
+$$(".filters button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;$$(".filters button").forEach(x=>x.classList.toggle("on",x===b));renderDex()});
+function openGas(id){const g=gasById(id);if(!S.opened[id]){S.opened[id]=1;addXP(10);sfx.ok()}else sfx.click();
+ $("#mbox").style.borderColor=g.color;
+ $("#mbox").innerHTML=`<div class="mtop" style="background:linear-gradient(135deg,${g.color}44,transparent)"><div class="em">${g.emoji}</div><div><div class="small">${g.tag}</div><h2 class="disp">${g.name} <span style="color:${g.color}">${g.sym}</span></h2></div><button class="close" id="mclose">✕</button></div>
+ <div class="mbody">
+  <div class="sec"><h3>🔬 성질</h3><div class="chips">${g.props.map(p=>`<span class="chip" style="border-left:4px solid ${g.color}">${p}</span>`).join("")}</div></div>
+  <div class="sec"><h3>🌍 이용 사례 <span class="small">— 다 읽고 “읽었어요”를 누르면 +5 XP</span></h3><div class="cases">${g.cases.map((c,i)=>`<div class="case ${S.read[id+i]?"read":""}" data-k="${id+i}"><div style="font-size:34px">${c.e}</div><div class="ct">${c.t}</div><p>${c.d}</p><div class="src">📎 출처: ${srcHTML(c.s)}</div><button class="rd">${S.read[id+i]?"✔ 읽었어요":"읽었어요"}</button></div>`).join("")}</div></div>
+  ${g.warn?`<div class="sec warn">⚠️ 안전 주의: ${g.warn}</div>`:""}
+  <div class="sec"><h3>✏️ 실험관찰에 이렇게 써 봐요</h3><div class="copybox"><table><tr><td>기체</td><td><b>${g.name}</b></td></tr><tr><td>성질</td><td>${g.copy.p}</td></tr><tr><td>이용 사례</td><td>${g.copy.u}</td></tr><tr><td>출처</td><td>${g.copy.s}</td></tr></table></div></div>
+ </div>`;
+ $("#modal").classList.add("on");$("#mclose").onclick=closeModal;
+ $$("#mbox .case .rd").forEach(b=>b.onclick=()=>{const c=b.closest(".case"),k=c.dataset.k;if(S.read[k])return;S.read[k]=1;c.classList.add("read");b.textContent="✔ 읽었어요";addXP(5);sfx.ok();const g2=gasById(id);if(g2.cases.every((x,i)=>S.read[id+i])){setTimeout(()=>{confetti(90);floatText(g2.name+" 마스터! +15","#4ade80");addXP(15,false)},400)}renderDex()});
+ renderDex()}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+
+// ===== 베끼기 노트 =====
+function renderNote(){const row=g=>`<tr><td class="g">${g.emoji}<br>${g.name}</td><td>${g.props.slice(0,3).map(p=>"• "+p).join("<br>")}</td><td>${g.cases.slice(0,4).map(c=>"• "+c.t+" — "+c.d.split(/(?<=[.!?요])\s/)[0]).join("<br>")}</td><td class="srcs">${[...new Set(g.cases.slice(0,4).map(c=>c.s))].map(k=>"• "+srcHTML(k)).join("<br>")}</td></tr>`;
+ const head=`<tr><th>기체의 종류</th><th>성질</th><th>이용 사례</th><th>출처</th></tr>`;
+ $("#note").innerHTML=`<h2 class="disp">1. 질소, 산소, 이산화 탄소 (실험관찰 48쪽)</h2><table>${head}${GASES.filter(g=>g.core).map(row).join("")}</table>
+ <h2 class="disp">2. 또 다른 기체 (실험관찰 49쪽) — 하나 골라 써요!</h2><table>${head}${GASES.filter(g=>!g.core).map(row).join("")}</table>
+ <h2 class="disp">⚡ 한 줄 요약 (칸이 좁을 때)</h2><table><tr><th>기체</th><th>성질</th><th>이용 사례</th><th>출처</th></tr>${GASES.map(g=>`<tr><td class="g">${g.name}</td><td>${g.copy.p}</td><td>${g.copy.u}</td><td class="srcs">${g.copy.s}</td></tr>`).join("")}</table>`}
+
+// ===== 뽑기 =====
+$("#spin").onclick=()=>{const all=[];GASES.forEach(g=>g.cases.forEach(c=>all.push([g,c])));sfx.spin();let n=0;const t=setInterval(()=>{$("#slotwin").textContent=all[Math.floor(Math.random()*all.length)][1].e;if(++n>12){clearInterval(t);const [g,c]=all[Math.floor(Math.random()*all.length)];$("#slotwin").textContent=c.e;$("#slotres").innerHTML=`<b style="color:${g.color}">[${g.name}]</b> <b>${c.t}</b><br>${c.d}<br><span class="small">📎 ${srcHTML(c.s)}</span>`;S.spins++;addXP(3);sfx.ok()}},70)};
+
+// ===== 퀴즈 엔진 =====
+let Q=null,timerId=null;
+function showMenu(){$("#qplay").style.display="none";$("#qmenu").style.display="block";clearInterval(timerId);
+ $("#stages").innerHTML=STAGES.map(st=>{const lock=st.id>S.unlocked,stars=S.stage[st.id]||0,n=st.type==="match"?st.qs.length*4:st.qs.length;return`<div class="stage ${lock?"lock":""}"><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><div class="ic">${lock?"🔒":st.icon}</div><h3 class="disp">${st.id}. ${st.name}</h3><p>${st.desc}</p><div class="cnt">문제 ${n}개 · 최고 ${S.best[st.id]||0}점</div><button class="big ${lock?"btn2":"btn1"}" style="width:100%;margin-top:10px" ${lock?"disabled":""} data-st="${st.id}">${lock?"잠김":"시작!"}</button></div>`}).join("");
+ $("#totalscore").textContent=Object.values(S.best).reduce((a,b)=>a+b,0);
+ $$("[data-st]").forEach(b=>b.onclick=()=>startStage(+b.dataset.st))}
+$("#unlockall").onclick=e=>{e.preventDefault();S.unlocked=6;save();showMenu()};
+$("#resetall").onclick=e=>{e.preventDefault();if(confirmReset()){S={xp:0,opened:{},read:{},spins:0,stage:{},unlocked:1,best:{}};save();renderXP();renderDex();showMenu()}};
+function confirmReset(){const b=$("#resetall");if(b.dataset.c){delete b.dataset.c;b.textContent="기록 초기화";return true}b.dataset.c=1;b.textContent="한 번 더 누르면 초기화돼요";setTimeout(()=>{delete b.dataset.c;b.textContent="기록 초기화"},3000);return false}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startStage(id){const st=STAGES.find(s=>s.id===id);Q={st,list:shuffle(st.qs),i:0,score:0,combo:0,maxCombo:0,right:0,total:0,hearts:3,hp:st.qs.length,locked:false};
+ $("#qmenu").style.display="none";$("#qplay").style.display="block";sfx.click();nextQ()}
+function hud(){const st=Q.st;return`<div class="qtop"><button class="big btn2" style="padding:8px 14px;font-size:15px" id="quit">← 나가기</button><span class="pill">${st.icon} ${st.name}</span><span class="pill">${Q.i+1} / ${Q.list.length}</span><span class="pill">🏆 ${Q.score}점</span>${Q.combo>=2?`<span class="pill" style="color:#ff8a65">🔥 ${Q.combo}콤보</span>`:""}</div><div class="timer"><i id="tbar"></i></div>`}
+function startTimer(sec,onEnd){clearInterval(timerId);const t0=Date.now();Q.t0=t0;Q.sec=sec;timerId=setInterval(()=>{const r=1-(Date.now()-t0)/(sec*1000);const b=$("#tbar");if(b)b.style.width=Math.max(0,r*100)+"%";if(r<=0){clearInterval(timerId);onEnd()}},50)}
+function timeLeft(){return Math.max(0,1-(Date.now()-Q.t0)/(Q.sec*1000))}
+function judge(ok,extra=0){clearInterval(timerId);Q.total++;if(ok){Q.right++;Q.combo++;Q.maxCombo=Math.max(Q.maxCombo,Q.combo);let pts=100+Math.round(timeLeft()*100)+Q.combo*20+extra;if(Q.combo>=5)pts*=2;Q.score+=pts;sfx.ok();floatText(Q.combo>=5?"🔥 FEVER +"+pts:"+"+pts,Q.combo>=5?"#ff8a65":"#4ade80");if(Q.combo===5)sfx.fever();if(Q.combo%5===0)confetti(60)}else{Q.combo=0;sfx.bad();floatText("앗!","#f87171")}}
+function nextBtn(){return`<div style="text-align:right;margin-top:14px"><button class="big btn1" id="nextq">${Q.i+1>=Q.list.length?"결과 보기 🏁":"다음 문제 →"}</button></div>`}
+function bindNext(){const b=$("#nextq");if(b)b.onclick=()=>{Q.i++;Q.i>=Q.list.length?finish():nextQ()};$("#quit").onclick=showMenu}
+function nextQ(){const st=Q.st,q=Q.list[Q.i];Q.locked=false;const P=$("#qplay");
+ if(st.type==="ox"){P.innerHTML=`<div class="qarea">${hud()}<div class="qcard ${Q.combo>=5?"fever":""}"><div class="qtext">${q.q}</div><div class="ox"><button class="opt" data-v="1">⭕</button><button class="opt" data-v="0">❌</button></div><div class="exp" id="exp"></div><div id="nx"></div></div></div>`;
+  const ans=v=>{if(Q.locked)return;Q.locked=true;const ok=(v===null)?false:(v===q.a);judge(ok);$$(".ox .opt").forEach(b=>{const bv=b.dataset.v==="1";if(bv===q.a)b.classList.add("ok");else if(v!==null&&bv===v)b.classList.add("no")});const e=$("#exp");e.className="exp on "+(ok?"g":"b");e.innerHTML=(v===null?"⏰ 시간 초과! ":ok?"✅ 정답! ":"❌ 땡! ")+q.ex;$("#nx").innerHTML=nextBtn();bindNext()};
+  $$(".ox .opt").forEach(b=>b.onclick=()=>ans(b.dataset.v==="1"));startTimer(st.time,()=>ans(null))}
+ else if(st.type==="who"){Q.hint=1;const opts=shuffle(q.o);const draw=()=>`<div class="hints">${q.h.map((h,i)=>`<div class="hint ${i<Q.hint?"":"hide"}">${i<Q.hint?"💡 힌트 "+(i+1)+": "+h:"🔒 힌트 "+(i+1)}</div>`).join("")}</div>`;
+  P.innerHTML=`<div class="qarea">${hud()}<div class="qcard ${Q.combo>=5?"fever":""}"><div class="qtext">나는 어떤 기체일까?</div><div id="hz">${draw()}</div><div class="row" style="margin-bottom:12px"><button class="big btn2" id="morehint">💡 힌트 더 보기 (보너스 감소)</button></div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="exp" id="exp"></div><div id="nx"></div></div></div>`;
+  $("#morehint").onclick=()=>{if(Q.hint<q.h.length){Q.hint++;$("#hz").innerHTML=draw();sfx.click()}};
+  const ans=o=>{if(Q.locked)return;Q.locked=true;const ok=o===q.a;judge(ok,ok?(3-Q.hint)*80:0);Q.hint=3;$("#hz").innerHTML=draw();$$(".opts .opt").forEach(b=>{if(b.textContent===q.a)b.classList.add("ok");else if(b.textContent===o)b.classList.add("no")});const e=$("#exp");e.className="exp on "+(ok?"g":"b");e.innerHTML=(o===null?"⏰ 시간 초과! ":ok?"✅ 정답! ":"❌ 땡! ")+`정답은 <b>${q.a}</b>!`;$("#nx").innerHTML=nextBtn();bindNext()};
+  $$(".opts .opt").forEach(b=>b.onclick=()=>ans(b.textContent));startTimer(st.time,()=>ans(null))}
+ else if(st.type==="mc"||st.type==="boss"){const opts=shuffle(q.o);const boss=st.type==="boss";
+  P.innerHTML=`<div class="qarea">${hud()}${boss?`<div class="boss"><div class="bossface" id="bf">👹</div><div class="hp"><div class="small">눅눅 대마왕 HP ${Q.hp}/${st.qs.length}</div><div class="bar"><i style="width:${Q.hp/st.qs.length*100}%"></i></div></div><div class="hearts">${"❤️".repeat(Q.hearts)}${"🖤".repeat(3-Q.hearts)}</div></div>`:""}<div class="qcard ${Q.combo>=5?"fever":""}"><div class="qtext">${boss?q.q:(st.id===3?"🎯 이 사례에 이용되는 기체는?<br><span style='color:#ffd54f'>"+q.q+"</span>":q.q)}</div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="exp" id="exp"></div><div id="nx"></div></div></div>`;
+  const ans=o=>{if(Q.locked)return;Q.locked=true;const ok=o===q.a;judge(ok);$$(".opts .opt").forEach(b=>{if(b.textContent===q.a)b.classList.add("ok");else if(b.textContent===o)b.classList.add("no")});const e=$("#exp");e.className="exp on "+(ok?"g":"b");e.innerHTML=(o===null?"⏰ 시간 초과! ":ok?"✅ 정답! ":"❌ 땡! ")+`정답: <b>${q.a}</b>`;
+   if(boss){if(ok){Q.hp--;sfx.hit();$("#bf").classList.add("hit")}else{Q.hearts--}$(".hearts").textContent="❤️".repeat(Math.max(0,Q.hearts))+"🖤".repeat(3-Math.max(0,Q.hearts));$(".hp .bar i").style.width=(Q.hp/st.qs.length*100)+"%";$(".hp .small").textContent="눅눅 대마왕 HP "+Q.hp+"/"+st.qs.length;
+    if(Q.hearts<=0){$("#nx").innerHTML=`<div style="text-align:right;margin-top:14px"><button class="big btn1" id="retry">💀 하트가 다 떨어졌어요! 다시 도전</button></div>`;$("#retry").onclick=()=>startStage(6);$("#quit").onclick=showMenu;return}}
+   $("#nx").innerHTML=nextBtn();bindNext()};
+  $$(".opts .opt").forEach(b=>b.onclick=()=>ans(b.textContent));startTimer(st.time,()=>ans(null))}
+ else if(st.type==="match"){const L=shuffle(q.pairs.map(p=>p[0])),R=shuffle(q.pairs.map(p=>p[1]));let sel=null,done=0,miss=0;
+  P.innerHTML=`<div class="qarea">${hud()}<div class="qcard"><div class="qtext">🔗 기체와 사례를 짝지어라! (왼쪽 → 오른쪽)</div><div class="match"><div class="col">${L.map(x=>`<button class="mi" data-l="${x}">${x}</button>`).join("")}</div><div class="col">${R.map(x=>`<button class="mi" data-r="${x}">${x}</button>`).join("")}</div></div><div class="exp" id="exp"></div><div id="nx"></div></div></div>`;
+  const end=(timeout)=>{if(Q.locked)return;Q.locked=true;clearInterval(timerId);const ok=!timeout&&miss<=1;Q.total++;if(ok){Q.right++;Q.combo++;Q.maxCombo=Math.max(Q.maxCombo,Q.combo)}else Q.combo=0;const pts=done*80+Math.round(timeLeft()*200)-miss*40;Q.score+=Math.max(0,pts);(ok?sfx.win:sfx.bad)();if(ok)confetti(70);floatText("+"+Math.max(0,pts),ok?"#4ade80":"#f87171");const e=$("#exp");e.className="exp on "+(ok?"g":"b");e.innerHTML=(timeout?"⏰ 시간 초과! ":"")+`${done}쌍 성공, 실수 ${miss}번`+"<br>"+q.pairs.map(p=>`${p[0]} ↔ ${p[1]}`).join(" · ");$("#nx").innerHTML=nextBtn();bindNext()};
+  $$(".mi[data-l]").forEach(b=>b.onclick=()=>{if(b.classList.contains("done")||Q.locked)return;$$(".mi[data-l]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b.dataset.l;sfx.click()});
+  $$(".mi[data-r]").forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains("done")||Q.locked)return;const pair=q.pairs.find(p=>p[0]===sel);const lb=$$(".mi[data-l]").find(x=>x.dataset.l===sel);if(pair[1]===b.dataset.r){b.classList.add("done");lb.classList.add("done");lb.classList.remove("sel");done++;sfx.ok();sel=null;if(done===4)end(false)}else{miss++;b.classList.add("wrong");sfx.bad();setTimeout(()=>b.classList.remove("wrong"),400)}});
+  startTimer(st.time,()=>end(true))}
+ $("#quit").onclick=showMenu}
+function finish(){clearInterval(timerId);const st=Q.st,acc=Q.right/Q.total;let stars=acc>=.9?3:acc>=.7?2:acc>=.5?1:0;if(st.type==="boss"&&Q.hearts>0)stars=Math.max(stars,1);
+ if(stars>0&&S.unlocked<st.id+1)S.unlocked=Math.min(6,st.id+1);S.stage[st.id]=Math.max(S.stage[st.id]||0,stars);const nb=Q.score>(S.best[st.id]||0);S.best[st.id]=Math.max(S.best[st.id]||0,Q.score);save();addXP(Math.round(Q.score/50),false);
+ sfx.win();confetti(200);
+ const titles=["다시 도전해 봐요! 도감을 한 번 더 읽고 오면 쉬워요","좋아요! 조금만 더!","멋져요! 기체 실력자!","완벽! 기체 천재 등장!"];
+ $("#qplay").innerHTML=`<div class="qarea"><div class="qcard result">${st.type==="boss"&&Q.hearts>0?'<div style="font-size:90px">💥👹💥</div><h2 class="disp">눅눅 대마왕을 물리쳤다! 과자는 영원히 바삭!</h2>':""}<div class="st">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><div class="sc disp">${Q.score}점 ${nb?"<span style='font-size:22px;color:#4ade80'>NEW 최고 기록!</span>":""}</div><p style="font-size:20px">${Q.right} / ${Q.total} 정답 · 최대 ${Q.maxCombo}콤보</p><h3>${titles[stars]}</h3><div class="row" style="justify-content:center;margin-top:16px"><button class="big btn2" id="again">🔁 다시 하기</button>${st.id<6&&stars>0?`<button class="big btn1" id="nextst">다음 스테이지 ▶</button>`:""}<button class="big btn2" id="tomenu">스테이지 목록</button></div>${stars===0?`<p class="small">⭐ 1개 이상(정답률 50% 이상)이면 다음 스테이지가 열려요.</p>`:""}</div></div>`;
+ $("#again").onclick=()=>startStage(st.id);$("#tomenu").onclick=showMenu;const n=$("#nextst");if(n)n.onclick=()=>startStage(st.id+1)}
+
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderXP();renderDex();renderNote();renderBadges();
+</script>
+</body>
+</html>
